@@ -28,6 +28,7 @@ import { CustomerMenu } from './pages/customer/CustomerMenu';
 import { CustomerCheckout } from './pages/customer/CustomerCheckout'
 import { CustomerOrderSuccess } from './pages/customer/CustomerOrderSucces'
 import { CustomerRingkasan } from './pages/customer/CustomerRingkasan'
+import { PaymentNoticePage } from '@/pages/public/PaymentNoticePage'
 
 export default function App() {
   return (
@@ -38,6 +39,8 @@ export default function App() {
           <Route path="/login" element={<LoginPage />} />
           <Route path="/register" element={<RegisterPage />} />
         </Route>
+
+        <Route path="/pelunasan" element={<PaymentNoticePage />} />
 
         <Route
           path="/admin"

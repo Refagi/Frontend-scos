@@ -4,7 +4,7 @@ import axios, {
   type InternalAxiosRequestConfig,
 } from 'axios'
 import { useAuthStore } from '@/store/authStore'
-
+import { handlePaymentLockResponse } from '@/lib/paymentLock'
 
 const API_BASE = import.meta.env.VITE_APP_URL ?? 'http://localhost:3000/v1'
 
@@ -46,6 +46,7 @@ api.interceptors.response.use(
   (response) => response,
 
   async (error: AxiosError) => {
+    if (handlePaymentLockResponse(error)) return new Promise(() => {})
     const originalRequest = error.config as AxiosRequestConfig & { _retry?: boolean }
     
     const isAuthEndpoint = ['/auth/refresh-token', '/auth/login', '/auth/logout'].some(
@@ -109,6 +110,7 @@ apiUpload.interceptors.request.use(
 apiUpload.interceptors.response.use(
   (response) => response,
   async (error: AxiosError) => {
+    if (handlePaymentLockResponse(error)) return new Promise(() => {})
     return Promise.reject(error)
   },
 )
